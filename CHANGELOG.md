@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/broneq/capitan/compare/v2.1.0...v3.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* /capitan:delegate is now /capitan:capitan-delegate.
+
+### Features
+
+* rename delegate to capitan-delegate and let the model invoke it ([dfd7ee5](https://github.com/broneq/capitan/commit/dfd7ee56b8199cad5c8b12f0584b83997d0af224))
+
 ## [2.1.0](https://github.com/broneq/capitan/compare/v2.0.1...v2.1.0) (2026-12-02)
 
 
