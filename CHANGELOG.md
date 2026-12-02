@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/broneq/capitan/compare/v2.1.0...v2.2.0) (2026-12-02)
+
+
+### Features
+
+* **delegate:** let the model invoke delegate ([1652664](https://github.com/broneq/capitan/commit/165266420e0d24f4d97b90d9a383d4d08b364f5c))
+
 ## [2.1.0](https://github.com/broneq/capitan/compare/v2.0.1...v2.1.0) (2026-12-02)
 
 
