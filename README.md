@@ -79,12 +79,12 @@ See [examples/wt.toml](examples/wt.toml) and the [Worktrunk hook docs](https://w
 ```
 /capitan                     # enter orchestration mode, asks for the session mode
 /capitan --hands-off fix the flaky login test   # enter and start a task right away
-/capitan:delegate https://github.com/acme/shop/issues/123 https://github.com/acme/shop/issues/124
-/capitan:delegate --hands-on prepare a report of last month's errors
-/capitan:delegate create an issue in the BUGS epic: checkout fails on empty cart
+/capitan delegate https://github.com/acme/shop/issues/123 https://github.com/acme/shop/issues/124
+/capitan delegate --hands-on prepare a report of last month's errors
+/capitan delegate create an issue in the BUGS epic: checkout fails on empty cart
 ```
 
-(`/capitan:capitan` works too.) In a Capitan session a plain message with a task or a link opens it too; `/capitan:delegate` adds the per-task mode. Each link or separate task becomes its own task. When the request asks for a tracker item (or `Tracker` requires one for every task), Capitan creates it first as `Tracker` says.
+(`/capitan:capitan` works too.) `/capitan delegate` works only in a session that already runs as Capitan; outside one it tells you to start with `/capitan`. A request is a delegate request only when its first word is `delegate`: to give a task that starts with that word, put a mode flag first (`/capitan --hands-off delegate ...`). In a Capitan session a plain message with a task or a link opens it too; `/capitan delegate` adds the per-task mode. Each link or separate task becomes its own task. When the request asks for a tracker item (or `Tracker` requires one for every task), Capitan creates it first as `Tracker` says.
 
 ### Modes
 
@@ -93,7 +93,7 @@ Every task runs in one of two modes, written into the agent's brief:
 - `hands-on`: the agent asks when a wrong guess would cost real work or cannot be undone, and asks "Is the task finished?" before closing a report or an analysis.
 - `hands-off`: the agent decides itself, lists its decisions and assumptions in the result, and asks only when going on would lose work or take an irreversible step that neither the task nor the project's policy covers (for example a report with nowhere to deliver it). It reports `finished` as soon as the result is delivered.
 
-The session mode comes from `--hands-on`/`--hands-off` on `/capitan`, else `Mode` in `.claude/capitan.md`, else Capitan asks once. `/capitan:delegate --hands-on|--hands-off` overrides it for those tasks, and you can change a running agent's mode by telling it in its pane.
+The session mode comes from `--hands-on`/`--hands-off` on `/capitan`, else `Mode` in `.claude/capitan.md`, else Capitan asks once. `/capitan delegate --hands-on|--hands-off` overrides it for those tasks, and you can change a running agent's mode by telling it in its pane.
 
 First Capitan runs a preflight. If the project is not ready (not in Herdr, Worktrunk or the Herdr integration missing, no `.worktreeinclude`, no copy hook, hooks not approved, started from a worktree) it lists what to fix and stops. It never fixes anything itself. Otherwise it waits for tasks. For each task:
 
@@ -130,8 +130,7 @@ See [examples/capitan.md](examples/capitan.md), [examples/.worktreeinclude](exam
 
 ## How it is built
 
-- [skills/capitan/SKILL.md](skills/capitan/SKILL.md) - the coordinator: principles, start, open, run, close.
-- [skills/delegate/SKILL.md](skills/delegate/SKILL.md) - `/capitan:delegate`: opens tasks in a running Capitan session, with an optional mode.
+- [skills/capitan/SKILL.md](skills/capitan/SKILL.md) - the coordinator: principles, delegate, start, open, run, close.
 - [skills/capitan/references/agent-rules.md](skills/capitan/references/agent-rules.md) - the agents' standing rules, loaded into their system prompt: modes, questions, merging, watching, finishing.
 - [skills/capitan/references/agent-brief.md](skills/capitan/references/agent-brief.md) - the first prompt sent to each agent.
 - [skills/capitan/scripts/preflight.sh](skills/capitan/scripts/preflight.sh) - project readiness check; prints the flags agents start with.
