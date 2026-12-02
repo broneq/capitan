@@ -69,10 +69,20 @@ See [examples/wt.toml](examples/wt.toml) and the [Worktrunk hook docs](https://w
 
 ## Install
 
+As a Claude Code plugin:
+
 ```
 /plugin marketplace add broneq/bdk
 /plugin install capitan@bdk
 ```
+
+Or as plain skills with the [`skills`](https://github.com/vercel-labs/skills) CLI, from the `release` branch (the latest release):
+
+```
+npx skills add https://github.com/broneq/capitan/tree/release --skill capitan --skill delegate -a claude-code -g
+```
+
+`-g` installs them for every project; without it, into the current project only. `npx skills update` moves them to a newer release. As plain skills the commands are `/capitan` and `/delegate`.
 
 ## Usage
 
