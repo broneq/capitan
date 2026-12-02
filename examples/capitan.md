@@ -24,7 +24,7 @@ Setting the Status of a GitHub Projects v2 item (project, field and option ids a
 
 ## Mode
 
-The session's default mode, so Capitan does not ask at start: `hands-off` (agents decide themselves and ask only when they would lose work or take an irreversible step) or `hands-on` (agents ask when a wrong guess would cost real work, and confirm before closing a report). `/capitan --hands-on` or `/capitan:delegate --hands-on` still override it.
+The session's default mode, so Capitan does not ask at start: `hands-off` (agents decide themselves and ask only when they would lose work or take an irreversible step) or `hands-on` (agents ask when a wrong guess would cost real work, and confirm before closing a report). `/capitan --hands-on` or `/capitan-delegate --hands-on` still override it.
 
 hands-off
 
