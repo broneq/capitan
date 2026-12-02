@@ -1,7 +1,6 @@
 ---
 name: delegate
-description: Opens one or more tasks (a description, a tracker link, several of them) in a running Capitan session, each in its own worktree, Herdr workspace and agent, optionally in a mode other than the session's. Can create the tracker item first when asked. Use when the user wants to hand tasks off to agents in a Capitan session.
-disable-model-invocation: true
+description: Opens one or more tasks (a description, a tracker link, several of them) in a running Capitan session, each in its own worktree, Herdr workspace and agent, optionally in a mode other than the session's. Can create the tracker item first when asked. Use when a session running as Capitan is handed tasks to open, by the user or another session, e.g. "delegate this", "zleć to agentowi", a list of issue links.
 argument-hint: "[--hands-on|--hands-off] <task, link or links>"
 allowed-tools: Bash(git -C * fetch *), Bash(git -C * symbolic-ref *), Bash(git -C * diff --name-only *), Bash(wt -C * switch --create *), Bash(wt -C * list *), Bash(herdr worktree open *), Bash(herdr pane run *), Bash(herdr agent *), Bash(herdr workspace list *), Bash(herdr workspace report-metadata *)
 ---
