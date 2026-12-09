@@ -8,7 +8,7 @@ Plain instructions are enough: Capitan and its agents read this file as rules, n
 
 ## Tracker
 
-The tracker, its commands and status names. Capitan claims a task at start (assigns you, sets it in progress) and closes it at the end; agents never touch it. Without this section tracker items are not updated.
+The tracker, its commands and status names. Capitan claims a task at start (assigns you, sets it in progress) and closes it at the end; agents never touch it. Without this section tracker items are not updated. Describe every step (assign, set status, close): Capitan asks you once about a step this section leaves out.
 
 GitHub issues with a Projects board. The task id is the issue number. Take only issues that are ready and not blocked (check `blockedBy`).
 
