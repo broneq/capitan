@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/broneq/capitan/compare/v2.2.0...v2.2.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **skill:** ask the user when Tracker does not say how to set a status ([7d92510](https://github.com/broneq/capitan/commit/7d925105045c38b0106771773e535e143cf1247f))
+
 ## [2.2.0](https://github.com/broneq/capitan/compare/v2.1.0...v2.2.0) (2026-12-02)
 
 
