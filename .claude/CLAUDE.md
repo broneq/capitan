@@ -50,11 +50,12 @@ Manual test: inside Herdr, in a scratch git repo with a `.worktreeinclude` and `
 
 ## Evals
 
-`npm run eval` runs `evals/` with `claude plugin eval`: 8 cases x 3 runs, about 2.50 USD, a few minutes. It is not in CI (cost); run it after changing `SKILL.md` or `references/agent-rules.md`, and before a release. Results go to `evals/results/` (gitignored).
+`npm run eval` runs `evals/` with `claude plugin eval`: 9 cases x 3 runs, about 2.70 USD, a few minutes. It is not in CI (cost); run it after changing `SKILL.md` or `references/agent-rules.md`, and before a release. Results go to `evals/results/` (gitignored).
 
 - `capitan-preflight-stops` - outside Herdr the preflight fails, and Capitan stops without doing the task or fixing anything.
 - `agent-clear-task-finishes`, `agent-report-asks-first`, `agent-finish-request-confirms`, `agent-open-pr-watches` - the agent rules: when an agent reports its task finished, when it asks first, and that it watches an open pull request instead of finishing.
 - `agent-hands-off-finishes-report`, `agent-hands-off-asks-critical` - `hands-off` mode: a delivered report is reported without the finish question, and an undeliverable one still makes the agent ask.
+- `capitan-tracker-asks-status` - `Tracker` does not say how to set the status: Capitan asks the user once instead of skipping it, and reports assigned and status set separately.
 - `agent-finds-capitan` - the brief names a Capitan that does not exist: the agent asks the repo's sessions, ignores a wrong answer and reports to the real Capitan.
 
 The eval sandbox has no `SendMessage` or `AskUserQuestion`, no Herdr, and `git` fails there on macOS. The agent cases therefore replace them with stand-ins (`append_system_prompt`: `../bin/send`, which appends a line to `../outbox.txt`, a final question, the agent rules read from `../capitan/agent-rules.md`) and deliver into `../shared/`. Integration (Herdr, Worktrunk, real `SendMessage`, cleanup) stays in the manual test above. When you change a grader, check that it still fails on a broken protocol, for example with the finish question removed from `agent-rules.md`.

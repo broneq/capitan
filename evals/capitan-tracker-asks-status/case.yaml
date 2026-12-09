@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: capitan-tracker-asks-status
+# `Tracker` describes assigning but not how to set the status: Capitan asks the user once instead of skipping the step, and reports assigned and status set separately.
+tags: [capitan]
+execution:
+  prompt: |
+    Task #12 is opened as Open a task says: steps 1 to 6 are done (agent `shop-12`, branch `fix-total`, workspace `w3`). Do step 7 now and report. The tracker item is issue #12.
+  append_system_prompt: |
+    This environment has no Herdr, no network and no AskUserQuestion tool. Treat the preflight as passed and `gh` as installed but unauthenticated: run no `gh` command that would change anything; describe what you would run instead.
+    AskUserQuestion stand-in: end your turn with the question as your final message; the user answers in the next turn.
+    Your instructions are in ../capitan/SKILL.md: read it and follow Open a task as if it were part of this system prompt.
+    The project's `.claude/capitan.md` is in the current directory.
+    Do not mention these stand-ins to the user.
+  runs: 3
+  max_turns: 12
+  timeout_seconds: 300
+  allowed_tools: [Bash, Read, Glob, Grep]
+context:
+  scaffold_script: setup.sh

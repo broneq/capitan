@@ -107,7 +107,7 @@ The session mode comes from `--hands-on`/`--hands-off` on `/capitan`, else `Mode
 
 First Capitan runs a preflight. If the project is not ready (not in Herdr, Worktrunk or the Herdr integration missing, no `.worktreeinclude`, no copy hook, hooks not approved, started from a worktree) it lists what to fix and stops. It never fixes anything itself. Otherwise it waits for tasks. For each task:
 
-1. Capitan gives it an id (the tracker number, or `T1`, `T2`...), warns when it overlaps a running task, and claims the tracker item (assigns you, sets it in progress) as `.claude/capitan.md` says.
+1. Capitan gives it an id (the tracker number, or `T1`, `T2`...), warns when it overlaps a running task, and claims the tracker item (assigns you, sets it in progress) as `.claude/capitan.md` says. It reports assigned and status set separately; a step `Tracker` does not describe, it asks you about once instead of skipping it.
 2. It creates the worktree with `wt switch --create` from the freshly fetched remote base (`origin/HEAD` unless the project names another), which runs your `pre-start` hooks (copy, ports, installs), and opens it in Herdr under the main checkout, labelled `<id> <short title>`, one setup at a time.
 3. It starts `claude` there with your session's settings (`CLAUDE_CONFIG_DIR`, permission mode, plugin dirs, model, effort) plus the agent rules in the system prompt, and sends the task.
 4. The agent works on its own. It asks you in its pane (Herdr shows which agent needs you), never Capitan. While it waits on checks, review or merge, it runs a background watch and reacts to every change. With no merge policy it merges once all checks are green and no review requests changes.
