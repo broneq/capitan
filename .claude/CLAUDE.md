@@ -21,6 +21,7 @@ Claude Code plugin with two skills: `capitan` turns a session into a coordinator
 - Agents start with the settings of the Capitan session (`CLAUDE_CONFIG_DIR`, permission mode, the known launch flags the preflight carries over, model, effort): with another config or permission mode, `SendMessage` between them is held for approval.
 - Under auto mode the classifier blocks `SendMessage` the user did not sanction. The brief (a user turn for the agent) therefore says which sessions the agent may message; keep that line when you change the brief.
 - Herdr agent names allow only `a-z`, `0-9`, `-`, `_` (up to 32 characters), so agent names are lowercase (`shop-t1`); labels keep the id as is (`T1 ...`).
+- Capitan does every step of the skill without asking the user. The only cases where it turns to the user are the Questions and Stops lists in `Who decides what` of `SKILL.md`: a new question or stop goes on those lists, never into a step alone. The mode (`hands-on`, `hands-off`) is about the agents only.
 - Questions never go through Capitan: agents ask the user in their own pane. Do not force a question form; the user's and the project's instructions decide it.
 - Skill text is written in plain, imperative English. No em dash, use `-`.
 - Scripts: bash, `set -euo pipefail`, compatible with macOS bash 3.2 (no `mapfile`, no associative arrays), must pass `shellcheck`.
