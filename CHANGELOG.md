@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.2](https://github.com/broneq/capitan/compare/v2.2.1...v2.2.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **skill:** let Capitan run its own steps without asking the user ([0b27973](https://github.com/broneq/capitan/commit/0b27973a2db611ea1212c2d1b74fdbfb8a33e45c))
+
 ## [2.2.1](https://github.com/broneq/capitan/compare/v2.2.0...v2.2.1) (2026-12-09)
 
 
